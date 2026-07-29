@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">One Step</title>
+  <rect width="64" height="64" rx="32" fill="#171d1f"/>
+  <path fill="#fff" d="M29 17h7v30h-7V25.3l-6 4.2v-7.6L29 17Z"/>
+</svg>
