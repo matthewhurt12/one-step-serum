@@ -19,4 +19,6 @@ npx serve .
 
 ## Deployment
 
-The site is a static Vercel project. Production deployment is connected to the GitHub repository after the first verified launch.
+Production: <https://one-step-serum.vercel.app>
+
+The Vercel project is connected to this GitHub repository. A push to `main` creates the next production deployment.
