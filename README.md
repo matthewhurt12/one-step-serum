@@ -1,10 +1,11 @@
 # One Step Serum
 
-Public development-preview site for Project One Step, a proposed 30 mL topical cosmetic face serum.
+Public consumer-brand site for Project One Step, a proposed 30 mL topical cosmetic face serum.
 
 ## Current state
 
-- Public concept page only
+- Full product-story site with formula direction, routine, standards, availability, and FAQ
+- Original project imagery stored under `assets/`
 - No checkout, payment, waitlist, or customer-data collection
 - Product and supplier qualification still in progress
 - Search indexing intentionally disabled until the name, formula, label, and operating setup are approved
