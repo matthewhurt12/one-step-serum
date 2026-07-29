@@ -13,13 +13,15 @@
   <title>Ingredients | One Step</title>
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="announcement"><span>FORMULA STATUS</span><p>The exact production INCI is still being qualified.</p><a href="#candidate">See the candidate</a></div>
   <header class="site-header">
     <a class="wordmark" href="/" aria-label="One Step home"><span class="wordmark-mark" aria-hidden="true">1</span><span>ONE STEP</span></a>
-    <nav aria-label="Primary navigation"><a href="/product">Product</a><a aria-current="page" href="/ingredients">Ingredients</a><a href="/#routine">Routine</a><a href="/standards">Standards</a><a href="/journal">Journal</a></nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation"><span></span><span></span></button>
+    <nav id="site-menu" aria-label="Primary navigation"><a href="/product">Product</a><a aria-current="page" href="/ingredients">Ingredients</a><a href="/approach">Approach</a><a href="/standards">Standards</a><a href="/journal">Journal</a></nav>
     <a class="header-action" href="/product">View the serum</a>
   </header>
 
@@ -33,6 +35,11 @@
       <article><span>01</span><h2>Full list</h2><p>The final page will show the complete ingredient declaration in label order.</p></article>
       <article><span>02</span><h2>Plain function</h2><p>We explain what an ingredient does in the formula without turning it into a medical promise.</p></article>
       <article><span>03</span><h2>Finished evidence</h2><p>Published product claims must be supported at the finished-formula level where appropriate.</p></article>
+    </section>
+
+    <section class="ingredient-sensory" aria-labelledby="sensory-title">
+      <figure><img src="/assets/one-step-material-study.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Clear serum ribbon moving across vertically ribbed glass"></figure>
+      <div><p class="kicker">FORMULA, THEN FEEL</p><h2 id="sensory-title">The label tells you what is there. The sample tells you how it lives on skin.</h2><div class="sensory-pairs"><p><span>Working direction</span><strong>Clear, water-based, light layer</strong></p><p><span>Physical gate</span><strong>Absorption, pilling, odor, pump and finish</strong></p><p><span>Evidence gate</span><strong>Stability, compatibility and claim support</strong></p></div></div>
     </section>
 
     <section class="ingredient-library" aria-labelledby="library-title">
@@ -74,7 +81,7 @@
   </main>
   <footer>
     <div><a class="wordmark footer-mark" href="/"><span class="wordmark-mark" aria-hidden="true">1</span><span>ONE STEP</span></a><p>One focused daily face serum.</p></div>
-    <nav aria-label="Footer navigation"><a href="/product">Product</a><a href="/ingredients">Ingredients</a><a href="/standards">Standards</a><a href="/journal">Journal</a><a href="/policies">Policies</a></nav>
+    <nav aria-label="Footer navigation"><a href="/product">Product</a><a href="/ingredients">Ingredients</a><a href="/approach">Approach</a><a href="/standards">Standards</a><a href="/journal">Journal</a><a href="/policies">Policies</a></nav>
     <p class="footer-legal">Ingredient information describes a working formula candidate. Final INCI and claims will be published before sale.</p>
   </footer>
 </body>

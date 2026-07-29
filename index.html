@@ -15,11 +15,12 @@
   <title>One Step - daily peptide face serum</title>
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="announcement" role="status">
+  <div class="announcement">
     <span>FIRST RUN</span>
     <p>The formula and first production run are being qualified now.</p>
     <a href="#availability">View availability</a>
@@ -30,10 +31,11 @@
       <span class="wordmark-mark" aria-hidden="true">1</span>
       <span>ONE STEP</span>
     </a>
-    <nav aria-label="Primary navigation">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation"><span></span><span></span></button>
+    <nav id="site-menu" aria-label="Primary navigation">
       <a href="/product">Product</a>
       <a href="/ingredients">Ingredients</a>
-      <a href="/#routine">Routine</a>
+      <a href="/approach">Approach</a>
       <a href="/standards">Standards</a>
       <a href="/journal">Journal</a>
     </nav>
@@ -61,7 +63,7 @@
       </div>
 
       <figure class="hero-product">
-        <img src="/assets/one-step-hero.webp" width="1536" height="1024" alt="Matte graphite One Step serum bottle and carton on dark stone">
+        <img src="/assets/one-step-hero.webp" width="1536" height="1024" alt="Matte graphite One Step serum bottle and carton on dark stone" fetchpriority="high" decoding="async">
         <figcaption>
           <span>Packaging direction</span>
           <strong>Matte airless pump &middot; 30 mL</strong>
@@ -84,6 +86,19 @@
       <div><span>Use</span><strong>External-use cosmetic</strong></div>
     </section>
 
+    <section class="material-reel" aria-labelledby="material-title">
+      <header>
+        <p class="kicker">MATERIAL STUDY 01</p>
+        <h2 id="material-title">Clear texture.<br>Quiet object.</h2>
+        <p>The physical direction is deliberately restrained: transparent serum, a controlled airless pump, matte graphite, and nothing on the counter that does not need to be there.</p>
+      </header>
+      <div class="material-crops">
+        <figure class="material-crop material-crop-texture"><img src="/assets/one-step-material-study.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Clear serum ribbon across vertically ribbed glass"><figcaption><span>01</span> Serum texture direction</figcaption></figure>
+        <figure class="material-crop material-crop-bottle"><img src="/assets/one-step-material-study.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Matte graphite One Step airless serum bottle"><figcaption><span>02</span> Controlled 30 mL pump</figcaption></figure>
+        <figure class="material-crop material-crop-light"><img src="/assets/one-step-material-study.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Clear serum droplet and architectural shadow on limestone"><figcaption><span>03</span> Clear finish, to be sampled</figcaption></figure>
+      </div>
+    </section>
+
     <section class="intro" id="serum" aria-labelledby="intro-title">
       <div>
         <p class="kicker">THE WHOLE IDEA</p>
@@ -97,19 +112,19 @@
 
     <section class="benefits" aria-label="Working product benefits">
       <article>
-        <span class="benefit-number">01</span>
+        <span class="line-icon icon-drop" aria-hidden="true"></span>
         <p class="kicker">HYDRATION</p>
         <h3>Comfort without the heavy finish.</h3>
         <p>The formula direction combines humectants and hyaluronic acid for lightweight daily hydration.</p>
       </article>
       <article>
-        <span class="benefit-number">02</span>
+        <span class="line-icon icon-surface" aria-hidden="true"></span>
         <p class="kicker">APPEARANCE</p>
         <h3>A smoother-looking surface.</h3>
         <p>Peptide and moisture-support ingredients are being evaluated for a simple appearance-focused claim set.</p>
       </article>
       <article>
-        <span class="benefit-number">03</span>
+        <span class="line-icon icon-repeat" aria-hidden="true"></span>
         <p class="kicker">CONSISTENCY</p>
         <h3>Easy enough to keep doing.</h3>
         <p>A familiar pump, a fast layer, and no multi-product sequence to remember.</p>
@@ -216,28 +231,11 @@
       <a class="light-link" href="/standards">Read the complete standards and evidence plan <span aria-hidden="true">&rarr;</span></a>
     </section>
 
-    <section class="evidence-ledger" aria-labelledby="evidence-title">
-      <header>
-        <p class="kicker">THE EVIDENCE LEDGER</p>
-        <h2 id="evidence-title">What we know—and what still has to earn its way onto the label.</h2>
-      </header>
-      <div class="ledger-grid">
-        <article class="ledger-known">
-          <p class="ledger-label">KNOWN NOW</p>
-          <h3>The product format</h3>
-          <p>A 30 mL topical cosmetic serum in an airless pump, designed for a short AM and/or PM routine.</p>
-        </article>
-        <article>
-          <p class="ledger-label">TO VERIFY</p>
-          <h3>Formula performance</h3>
-          <p>Texture, stability, compatibility, finished-product testing, and support for every final appearance claim.</p>
-        </article>
-        <article>
-          <p class="ledger-label">NOT CLAIMED</p>
-          <h3>Medical outcomes</h3>
-          <p>One Step will not promise to treat disease, alter body structure, or replace professional care.</p>
-        </article>
-      </div>
+    <section class="approach-band" aria-labelledby="approach-band-title">
+      <p class="kicker">THE APPROACH</p>
+      <h2 id="approach-band-title">Evidence before adjectives.</h2>
+      <p>Good skincare communication is not a wall of badges. It is the exact formula, a legible routine, honest limits, and enough information to understand what is known.</p>
+      <a class="light-link" href="/approach">Why One Step is being built this way <span aria-hidden="true">&rarr;</span></a>
     </section>
 
     <section class="availability" id="availability" aria-labelledby="availability-title">
@@ -309,6 +307,7 @@
     <nav aria-label="Footer navigation">
       <a href="/product">Product</a>
       <a href="/ingredients">Ingredients</a>
+      <a href="/approach">Approach</a>
       <a href="/standards">Standards</a>
       <a href="/journal">Journal</a>
       <a href="/policies">Policies</a>

@@ -23,9 +23,14 @@ npx serve .
 - `/` — brand and product overview
 - `/product` — full serum detail, directions, product facts, and launch gates
 - `/ingredients` — working ingredient library and final-INCI disclosure
+- `/approach` — brand philosophy, product principles, and launch sequence
 - `/standards` — quality, evidence, label, traceability, and customer-care standards
 - `/journal` — short educational field notes
 - `/policies` — current privacy, availability, support, shipping, and returns status
+
+The site uses self-hosted SIL Open Font License typefaces under `assets/fonts/` and a small
+progressively enhanced interaction layer in `site.js`. All content remains available without
+animation, and motion is disabled for reduced-motion preferences.
 
 ## Deployment
 

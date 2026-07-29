@@ -14,14 +14,16 @@
   <title>Daily Peptide Face Serum | One Step</title>
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="announcement"><span>FIRST RUN</span><p>The formula and first production run are being qualified now.</p><a href="#status">View status</a></div>
   <header class="site-header">
     <a class="wordmark" href="/" aria-label="One Step home"><span class="wordmark-mark" aria-hidden="true">1</span><span>ONE STEP</span></a>
-    <nav aria-label="Primary navigation">
-      <a aria-current="page" href="/product">Product</a><a href="/ingredients">Ingredients</a><a href="/#routine">Routine</a><a href="/standards">Standards</a><a href="/journal">Journal</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation"><span></span><span></span></button>
+    <nav id="site-menu" aria-label="Primary navigation">
+      <a aria-current="page" href="/product">Product</a><a href="/ingredients">Ingredients</a><a href="/approach">Approach</a><a href="/standards">Standards</a><a href="/journal">Journal</a>
     </nav>
     <a class="header-action" href="#status">First-run status</a>
   </header>
@@ -29,43 +31,54 @@
   <main id="main" class="page-main product-page">
     <section class="product-detail" aria-labelledby="product-title">
       <div class="product-gallery">
-        <figure class="product-gallery-main"><img src="/assets/one-step-hero.webp" width="1536" height="1024" alt="Matte graphite One Step serum bottle and carton on dark stone"></figure>
-        <figure><img src="/assets/one-step-application-v2.webp" width="1536" height="1024" loading="lazy" alt="Hands dispensing serum from a matte graphite airless bottle"></figure>
-        <figure><img src="/assets/one-step-routine.webp" width="1536" height="1024" loading="lazy" alt="One Step serum bottle on a warm minimal counter"></figure>
+        <figure class="product-gallery-main"><img src="/assets/one-step-hero.webp" width="1536" height="1024" alt="Matte graphite One Step serum bottle and carton on dark stone" fetchpriority="high" decoding="async"></figure>
+        <figure><img src="/assets/one-step-application-v2.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Hands dispensing serum from a matte graphite airless bottle"></figure>
+        <figure><img src="/assets/one-step-routine.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="One Step serum bottle on a warm minimal counter"></figure>
+        <figure class="product-gallery-crop gallery-texture"><img src="/assets/one-step-material-study.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Close view of clear serum texture on ribbed glass"></figure>
+        <figure class="product-gallery-crop gallery-pump"><img src="/assets/one-step-material-study.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Close view of the One Step airless pump and label"></figure>
+        <figure class="product-gallery-ritual" aria-label="One Step routine sequence"><span>THE ONE STEP RITUAL</span><ol><li>Cleanse</li><li>Press</li><li>Apply</li><li>Protect</li></ol></figure>
       </div>
       <div class="product-buybox">
         <p class="kicker">DAILY PEPTIDE FACE SERUM</p>
         <h1 id="product-title">One Step</h1>
         <p class="product-subtitle">A focused water-based serum for daily hydration and smoother-, firmer-looking skin—without turning your sink into a laboratory.</p>
-        <div class="price-line"><strong>$39</strong><span>planned price &middot; 30 mL / 1 fl oz</span></div>
+        <div class="price-line"><strong>$39</strong><span>target price &middot; 30 mL / 1 fl oz</span></div>
         <div class="status-card">
           <span class="status-dot" aria-hidden="true"></span>
           <div><strong>First run in qualification</strong><p>Checkout is intentionally closed while formula, documentation, packaging, testing, and landed cost are confirmed.</p></div>
         </div>
-        <a class="button button-dark button-full" href="#status">See the launch gates</a>
+        <div class="ritual-facts" aria-label="Routine facts"><div><span>When</span><strong>AM / PM</strong></div><div><span>How</span><strong>After cleanse</strong></div><div><span>Amount</span><strong>One pump</strong></div></div>
+        <a class="button button-dark button-full" href="#status">First-run details</a>
         <ul class="buybox-points">
           <li>One-time purchase planned—no automatic subscription</li>
           <li>One controlled pump, AM and/or PM</li>
           <li>Exact production INCI published before sale</li>
           <li>External-use cosmetic; never injectable or ingestible</li>
         </ul>
+        <div class="buybox-disclosures">
+          <details><summary>Benefits direction</summary><p>Lightweight hydration and smoother-, firmer-looking skin are the working cosmetic benefit direction. Final wording requires exact-product support.</p></details>
+          <details><summary>How to use</summary><p>Apply after cleansing, then follow with moisturizer and daytime sunscreen as needed. Final directions will follow formula review.</p></details>
+          <details><summary>Ingredient direction</summary><p>A five-peptide candidate with sodium hyaluronate, glycerin, amino acids, and supporting ingredients. The final production INCI is pending.</p></details>
+        </div>
         <p class="microcopy">Product imagery shows the intended packaging direction. The final decorated bottle and carton may change after physical sampling.</p>
       </div>
     </section>
 
-    <section class="page-intro">
+    <nav class="product-section-rail" aria-label="Product page sections"><a href="#overview">Overview</a><a href="#benefits">Benefits</a><a href="#facts">Facts</a><a href="#use">Routine</a><a href="#formula">Formula</a><a href="#status">Status</a></nav>
+
+    <section class="page-intro" id="overview">
       <p class="kicker">WHY IT EARNS COUNTER SPACE</p>
       <h2>Built around the part of skincare people can actually sustain.</h2>
       <p>One Step is not a ten-product system disguised as simplicity. It is one lightweight layer designed to sit between cleansing and moisturizer or daytime sunscreen.</p>
     </section>
 
-    <section class="benefits product-benefits" aria-label="Working product benefits">
-      <article><span class="benefit-number">01</span><p class="kicker">FEEL</p><h3>Light, calm, uncomplicated.</h3><p>The target is a fast-absorbing water-based texture that layers without a heavy finish. Final sensory language waits for the physical sample.</p></article>
-      <article><span class="benefit-number">02</span><p class="kicker">FORMULA</p><h3>Peptides with hydration support.</h3><p>The current candidate combines five peptides with sodium hyaluronate, glycerin, amino acids, and supporting ingredients.</p></article>
-      <article><span class="benefit-number">03</span><p class="kicker">FORMAT</p><h3>A pump, not a puzzle.</h3><p>A 30 mL airless package is planned for controlled dispensing and a clean, repeatable daily habit.</p></article>
+    <section class="benefits product-benefits" id="benefits" aria-label="Working product benefits">
+      <article><span class="line-icon icon-surface" aria-hidden="true"></span><p class="kicker">FEEL</p><h3>Light, calm, uncomplicated.</h3><p>The target is a fast-absorbing water-based texture that layers without a heavy finish. Final sensory language waits for the physical sample.</p></article>
+      <article><span class="line-icon icon-chain" aria-hidden="true"></span><p class="kicker">FORMULA</p><h3>Peptides with hydration support.</h3><p>The current candidate combines five peptides with sodium hyaluronate, glycerin, amino acids, and supporting ingredients.</p></article>
+      <article><span class="line-icon icon-pump" aria-hidden="true"></span><p class="kicker">FORMAT</p><h3>A pump, not a puzzle.</h3><p>A 30 mL airless package is planned for controlled dispensing and a clean, repeatable daily habit.</p></article>
     </section>
 
-    <section class="product-facts-panel" aria-labelledby="facts-title">
+    <section class="product-facts-panel" id="facts" aria-labelledby="facts-title">
       <div>
         <p class="kicker">PRODUCT FACTS</p>
         <h2 id="facts-title">The useful details.</h2>
@@ -83,7 +96,7 @@
       </dl>
     </section>
 
-    <section class="split-editorial">
+    <section class="split-editorial" id="use">
       <figure><img src="/assets/one-step-application-v2.webp" width="1536" height="1024" loading="lazy" alt="Hands using the planned One Step airless pump"></figure>
       <div>
         <p class="kicker">HOW TO USE</p>
@@ -98,7 +111,7 @@
       </div>
     </section>
 
-    <section class="formula-snapshot" aria-labelledby="snapshot-title">
+    <section class="formula-snapshot" id="formula" aria-labelledby="snapshot-title">
       <header><p class="kicker">CURRENT CANDIDATE</p><h2 id="snapshot-title">A formula snapshot, not a hidden label.</h2><p>The working candidate centers five peptides with humectant support. The complete supplier-confirmed INCI replaces this snapshot before checkout opens.</p></header>
       <div class="snapshot-grid">
         <article><span>5</span><h3>Peptides</h3><p>Tripeptide-1, Palmitoyl Tripeptide-5, Palmitoyl Tetrapeptide-7, Palmitoyl Pentapeptide-4, and Hexapeptide-9.</p></article>
@@ -122,7 +135,7 @@
 
   <footer>
     <div><a class="wordmark footer-mark" href="/"><span class="wordmark-mark" aria-hidden="true">1</span><span>ONE STEP</span></a><p>One focused daily face serum.</p></div>
-    <nav aria-label="Footer navigation"><a href="/product">Product</a><a href="/ingredients">Ingredients</a><a href="/standards">Standards</a><a href="/journal">Journal</a><a href="/policies">Policies</a></nav>
+    <nav aria-label="Footer navigation"><a href="/product">Product</a><a href="/ingredients">Ingredients</a><a href="/approach">Approach</a><a href="/standards">Standards</a><a href="/journal">Journal</a><a href="/policies">Policies</a></nav>
     <p class="footer-legal">External-use cosmetic concept. Not yet available for sale. Final formula, claims, price, and availability remain subject to qualification.</p>
   </footer>
 </body>
