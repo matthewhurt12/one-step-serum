@@ -4,7 +4,7 @@ Public consumer-brand site for Project One Step, a proposed 30 mL topical cosmet
 
 ## Current state
 
-- Full product-story site with formula direction, routine, standards, availability, and FAQ
+- Multi-page product-story storefront with product detail, ingredients, standards, education, and policy surfaces
 - Original project imagery stored under `assets/`
 - No checkout, payment, waitlist, or customer-data collection
 - Product and supplier qualification still in progress
@@ -17,6 +17,15 @@ Serve this directory with any static web server. For example:
 ```sh
 npx serve .
 ```
+
+## Routes
+
+- `/` — brand and product overview
+- `/product` — full serum detail, directions, product facts, and launch gates
+- `/ingredients` — working ingredient library and final-INCI disclosure
+- `/standards` — quality, evidence, label, traceability, and customer-care standards
+- `/journal` — short educational field notes
+- `/policies` — current privacy, availability, support, shipping, and returns status
 
 ## Deployment
 
