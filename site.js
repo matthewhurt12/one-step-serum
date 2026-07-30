@@ -109,29 +109,165 @@
     const progress = formulaFilm.querySelector('[data-formula-progress]');
     const current = formulaFilm.querySelector('[data-formula-current]');
     const visual = formulaFilm.querySelector('[data-formula-visual]');
+    const desktopFormula = window.matchMedia('(min-width: 901px)');
+    const formulaMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const canScrubFormula = () => Boolean(visual) && desktopFormula.matches && !formulaMotion.matches;
+    const clampFormula = (value) => Math.max(0, Math.min(1, value));
+    const smoothFormula = (value) => {
+      const amount = clampFormula(value);
+      return amount * amount * amount * ((amount * ((amount * 6) - 15)) + 10);
+    };
+    let activeFormulaIndex = -1;
 
-    const activateFormulaStage = (key) => {
-      const index = steps.findIndex((step) => step.dataset.formulaStep === key);
-      if (index < 0) return;
+    const activateFormulaStage = (requestedIndex) => {
+      const index = Math.max(0, Math.min(steps.length - 1, requestedIndex));
+      if (index === activeFormulaIndex) return;
 
+      activeFormulaIndex = index;
+      const step = steps[index];
+      const key = step.dataset.formulaStep;
       formulaFilm.dataset.activeStage = key;
-      frames.forEach((frame) => frame.classList.toggle('is-active', frame.dataset.formulaFrame === key));
-      steps.forEach((step) => step.classList.toggle('is-active', step.dataset.formulaStep === key));
-      thumbs.forEach((thumb) => thumb.classList.toggle('is-active', thumb.dataset.formulaThumb === key));
-      controls.forEach((control) => {
-        const active = control.dataset.formulaControl === key;
+      frames.forEach((frame, frameIndex) => frame.classList.toggle('is-active', frameIndex === index));
+      steps.forEach((item, stepIndex) => item.classList.toggle('is-active', stepIndex === index));
+      thumbs.forEach((thumb, thumbIndex) => thumb.classList.toggle('is-active', thumbIndex === index));
+      controls.forEach((control, controlIndex) => {
+        const active = controlIndex === index;
         control.classList.toggle('is-active', active);
         if (active) control.setAttribute('aria-current', 'step');
         else control.removeAttribute('aria-current');
       });
 
       if (progress) progress.textContent = `${String(index + 1).padStart(2, '0')} / ${String(steps.length).padStart(2, '0')}`;
-      if (current) current.textContent = steps[index].dataset.formulaLabel || '';
+      if (current) current.textContent = step.dataset.formulaLabel || '';
     };
 
     controls.forEach((control) => {
-      control.addEventListener('click', () => activateFormulaStage(control.dataset.formulaControl));
+      control.addEventListener('click', () => {
+        const index = steps.findIndex((step) => step.dataset.formulaStep === control.dataset.formulaControl);
+        if (index >= 0) activateFormulaStage(index);
+      });
     });
+
+    let formulaStageCenters = [];
+    let formulaGeometryDirty = true;
+    let formulaFrameRequest = 0;
+
+    const measureFormulaStages = () => {
+      formulaStageCenters = steps.map((step) => {
+        const bounds = step.getBoundingClientRect();
+        return window.scrollY + bounds.top + (bounds.height / 2);
+      });
+      formulaGeometryDirty = false;
+    };
+
+    const paintFormulaPair = (fromIndex, toIndex, mix) => {
+      frames.forEach((frame, index) => {
+        let opacity = 0;
+        let scale = 1.012;
+        let layer = 0;
+
+        if (fromIndex === toIndex && index === fromIndex) {
+          opacity = 1;
+          scale = 1;
+          layer = 2;
+        } else if (index === fromIndex) {
+          opacity = mix >= .9999 ? 0 : 1;
+          scale = 1 + (mix * .006);
+          layer = 1;
+        } else if (index === toIndex) {
+          opacity = mix;
+          scale = 1.012 - (mix * .012);
+          layer = 2;
+        }
+
+        frame.style.setProperty('--frame-opacity', opacity.toFixed(4));
+        frame.style.setProperty('--frame-scale', scale.toFixed(4));
+        frame.style.zIndex = String(layer);
+        frame.style.willChange = index === fromIndex || index === toIndex ? 'opacity, transform' : 'auto';
+      });
+
+      activateFormulaStage(mix >= .5 ? toIndex : fromIndex);
+    };
+
+    const paintFormulaScroll = () => {
+      formulaFrameRequest = 0;
+      if (!canScrubFormula() || !steps.length) return;
+
+      const filmBounds = formulaFilm.getBoundingClientRect();
+      if (filmBounds.bottom <= 0 || filmBounds.top >= window.innerHeight) return;
+
+      if (formulaGeometryDirty || formulaStageCenters.length !== steps.length) measureFormulaStages();
+
+      const focus = window.scrollY + (window.innerHeight * .5);
+      const lastIndex = formulaStageCenters.length - 1;
+
+      if (focus <= formulaStageCenters[0]) {
+        paintFormulaPair(0, 0, 0);
+        return;
+      }
+
+      if (focus >= formulaStageCenters[lastIndex]) {
+        paintFormulaPair(lastIndex, lastIndex, 1);
+        return;
+      }
+
+      let fromIndex = 0;
+      while (fromIndex < lastIndex - 1 && focus >= formulaStageCenters[fromIndex + 1]) fromIndex += 1;
+
+      const toIndex = fromIndex + 1;
+      const distance = formulaStageCenters[toIndex] - formulaStageCenters[fromIndex];
+      const segmentProgress = distance > 0 ? (focus - formulaStageCenters[fromIndex]) / distance : 0;
+      const mix = smoothFormula((segmentProgress - .18) / .64);
+      paintFormulaPair(fromIndex, toIndex, mix);
+    };
+
+    const queueFormulaPaint = () => {
+      if (!canScrubFormula() || formulaFrameRequest) return;
+      formulaFrameRequest = window.requestAnimationFrame(paintFormulaScroll);
+    };
+
+    const clearFormulaFrameStyles = () => {
+      frames.forEach((frame) => {
+        frame.style.removeProperty('--frame-opacity');
+        frame.style.removeProperty('--frame-scale');
+        frame.style.removeProperty('z-index');
+        frame.style.removeProperty('will-change');
+        frame.style.removeProperty('opacity');
+        frame.style.removeProperty('transform');
+      });
+    };
+
+    const setNearestFormulaStage = () => {
+      const viewportMiddle = window.innerHeight / 2;
+      let nearestIndex = 0;
+      let nearestDistance = Infinity;
+
+      steps.forEach((step, index) => {
+        const bounds = step.getBoundingClientRect();
+        const distance = Math.abs(bounds.top + (bounds.height / 2) - viewportMiddle);
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearestIndex = index;
+        }
+      });
+
+      activateFormulaStage(nearestIndex);
+    };
+
+    const syncFormulaMode = () => {
+      const scrubbing = canScrubFormula();
+      formulaFilm.classList.toggle('is-scrubbing', scrubbing);
+      formulaGeometryDirty = true;
+
+      if (scrubbing) {
+        queueFormulaPaint();
+      } else {
+        if (formulaFrameRequest) window.cancelAnimationFrame(formulaFrameRequest);
+        formulaFrameRequest = 0;
+        clearFormulaFrameStyles();
+        setNearestFormulaStage();
+      }
+    };
 
     if ('IntersectionObserver' in window) {
       const visibleFormulaSteps = new Map();
@@ -140,6 +276,8 @@
           if (entry.isIntersecting) visibleFormulaSteps.set(entry.target, entry);
           else visibleFormulaSteps.delete(entry.target);
         });
+
+        if (canScrubFormula()) return;
 
         const viewportMiddle = window.innerHeight / 2;
         const visible = [...visibleFormulaSteps.values()]
@@ -150,11 +288,38 @@
             const bMiddle = bBounds.top + (bBounds.height / 2);
             return Math.abs(aMiddle - viewportMiddle) - Math.abs(bMiddle - viewportMiddle);
           })[0];
-        if (visible) activateFormulaStage(visible.target.dataset.formulaStep);
+        if (visible) activateFormulaStage(steps.indexOf(visible.target));
       }, { rootMargin: '-41% 0px -41% 0px', threshold: [0, .01] });
 
       steps.forEach((step) => formulaObserver.observe(step));
     }
+
+    window.addEventListener('scroll', queueFormulaPaint, { passive: true });
+    window.addEventListener('resize', () => {
+      formulaGeometryDirty = true;
+      if (canScrubFormula()) queueFormulaPaint();
+      else setNearestFormulaStage();
+    }, { passive: true });
+    desktopFormula.addEventListener('change', syncFormulaMode);
+    formulaMotion.addEventListener('change', syncFormulaMode);
+
+    if ('ResizeObserver' in window) {
+      const formulaResizeObserver = new ResizeObserver(() => {
+        formulaGeometryDirty = true;
+        queueFormulaPaint();
+      });
+      formulaResizeObserver.observe(formulaFilm);
+    }
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        formulaGeometryDirty = true;
+        queueFormulaPaint();
+      });
+    }
+
+    activateFormulaStage(0);
+    syncFormulaMode();
 
     if (visual && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
       visual.addEventListener('pointermove', (event) => {
