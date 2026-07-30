@@ -100,8 +100,79 @@
   }, { passive: true });
   updateHeader();
 
+  const formulaFilm = document.querySelector('[data-formula-film]');
+  if (formulaFilm) {
+    const controls = [...formulaFilm.querySelectorAll('[data-formula-control]')];
+    const frames = [...formulaFilm.querySelectorAll('[data-formula-frame]')];
+    const steps = [...formulaFilm.querySelectorAll('[data-formula-step]')];
+    const thumbs = [...formulaFilm.querySelectorAll('[data-formula-thumb]')];
+    const progress = formulaFilm.querySelector('[data-formula-progress]');
+    const current = formulaFilm.querySelector('[data-formula-current]');
+    const visual = formulaFilm.querySelector('[data-formula-visual]');
+
+    const activateFormulaStage = (key) => {
+      const index = steps.findIndex((step) => step.dataset.formulaStep === key);
+      if (index < 0) return;
+
+      formulaFilm.dataset.activeStage = key;
+      frames.forEach((frame) => frame.classList.toggle('is-active', frame.dataset.formulaFrame === key));
+      steps.forEach((step) => step.classList.toggle('is-active', step.dataset.formulaStep === key));
+      thumbs.forEach((thumb) => thumb.classList.toggle('is-active', thumb.dataset.formulaThumb === key));
+      controls.forEach((control) => {
+        const active = control.dataset.formulaControl === key;
+        control.classList.toggle('is-active', active);
+        if (active) control.setAttribute('aria-current', 'step');
+        else control.removeAttribute('aria-current');
+      });
+
+      if (progress) progress.textContent = `${String(index + 1).padStart(2, '0')} / ${String(steps.length).padStart(2, '0')}`;
+      if (current) current.textContent = steps[index].dataset.formulaLabel || '';
+    };
+
+    controls.forEach((control) => {
+      control.addEventListener('click', () => activateFormulaStage(control.dataset.formulaControl));
+    });
+
+    if ('IntersectionObserver' in window) {
+      const visibleFormulaSteps = new Map();
+      const formulaObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visibleFormulaSteps.set(entry.target, entry);
+          else visibleFormulaSteps.delete(entry.target);
+        });
+
+        const viewportMiddle = window.innerHeight / 2;
+        const visible = [...visibleFormulaSteps.values()]
+          .sort((a, b) => {
+            const aBounds = a.target.getBoundingClientRect();
+            const bBounds = b.target.getBoundingClientRect();
+            const aMiddle = aBounds.top + (aBounds.height / 2);
+            const bMiddle = bBounds.top + (bBounds.height / 2);
+            return Math.abs(aMiddle - viewportMiddle) - Math.abs(bMiddle - viewportMiddle);
+          })[0];
+        if (visible) activateFormulaStage(visible.target.dataset.formulaStep);
+      }, { rootMargin: '-41% 0px -41% 0px', threshold: [0, .01] });
+
+      steps.forEach((step) => formulaObserver.observe(step));
+    }
+
+    if (visual && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+      visual.addEventListener('pointermove', (event) => {
+        const bounds = visual.getBoundingClientRect();
+        const x = (((event.clientX - bounds.left) / bounds.width) - .5) * 9;
+        const y = (((event.clientY - bounds.top) / bounds.height) - .5) * 9;
+        visual.style.setProperty('--film-x', `${x.toFixed(2)}px`);
+        visual.style.setProperty('--film-y', `${y.toFixed(2)}px`);
+      });
+      visual.addEventListener('pointerleave', () => {
+        visual.style.setProperty('--film-x', '0px');
+        visual.style.setProperty('--film-y', '0px');
+      });
+    }
+  }
+
   if (!reducedMotion && 'IntersectionObserver' in window) {
-    const revealTargets = [...document.querySelectorAll('main > section, main > .policy-layout')].slice(1);
+    const revealTargets = [...document.querySelectorAll('main > section:not([data-formula-film]), main > .policy-layout')].slice(1);
     document.documentElement.classList.add('motion-ready');
     revealTargets.forEach((target) => target.setAttribute('data-reveal', ''));
 
