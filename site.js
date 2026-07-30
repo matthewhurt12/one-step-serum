@@ -336,6 +336,69 @@
     }
   }
 
+  const productViewer = document.querySelector('[data-product-viewer]');
+  if (productViewer) {
+    const productFrames = [...productViewer.querySelectorAll('[data-product-frame]')];
+    const productControls = [...productViewer.querySelectorAll('[data-product-control]')];
+    let activeProductIndex = Math.max(0, productControls.findIndex((control) => control.getAttribute('aria-selected') === 'true'));
+    let productTransitionTimer = 0;
+
+    productFrames.forEach((frame, index) => {
+      frame.hidden = false;
+      frame.setAttribute('aria-hidden', index === activeProductIndex ? 'false' : 'true');
+    });
+
+    const activateProductFrame = (requestedIndex, moveFocus = false) => {
+      const nextIndex = (requestedIndex + productControls.length) % productControls.length;
+      const nextFrame = productFrames[nextIndex];
+      const nextControl = productControls[nextIndex];
+      if (!nextFrame || !nextControl) return;
+
+      if (nextIndex !== activeProductIndex) {
+        const outgoingFrame = productFrames[activeProductIndex];
+        window.clearTimeout(productTransitionTimer);
+        productFrames.forEach((frame) => frame.classList.remove('is-outgoing'));
+
+        if (outgoingFrame) {
+          outgoingFrame.classList.remove('is-active');
+          outgoingFrame.classList.add('is-outgoing');
+        }
+
+        nextFrame.classList.remove('is-outgoing');
+        nextFrame.classList.add('is-active');
+
+        activeProductIndex = nextIndex;
+        productTransitionTimer = window.setTimeout(() => {
+          productFrames.forEach((frame) => frame.classList.remove('is-outgoing'));
+        }, reducedMotion ? 20 : 900);
+      }
+
+      productFrames.forEach((frame, index) => frame.setAttribute('aria-hidden', index === activeProductIndex ? 'false' : 'true'));
+      productControls.forEach((control, index) => {
+        const active = index === activeProductIndex;
+        control.classList.toggle('is-active', active);
+        control.setAttribute('aria-selected', String(active));
+        control.tabIndex = active ? 0 : -1;
+      });
+
+      if (moveFocus) nextControl.focus();
+    };
+
+    productControls.forEach((control, index) => {
+      control.addEventListener('click', () => activateProductFrame(index));
+      control.addEventListener('keydown', (event) => {
+        let nextIndex = null;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = activeProductIndex + 1;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = activeProductIndex - 1;
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = productControls.length - 1;
+        if (nextIndex === null) return;
+        event.preventDefault();
+        activateProductFrame(nextIndex, true);
+      });
+    });
+  }
+
   if (!reducedMotion && 'IntersectionObserver' in window) {
     const revealTargets = [...document.querySelectorAll('main > section:not([data-formula-film]), main > .policy-layout')].slice(1);
     document.documentElement.classList.add('motion-ready');
