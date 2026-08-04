@@ -89,22 +89,68 @@
       </dl>
     </section>
 
-    <section class="split-editorial" id="use" aria-labelledby="use-title">
-      <figure><img src="/assets/one-step-application-v2.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Hands using the planned One Step airless pump"></figure>
-      <div>
-        <p class="kicker">PLANNED ROUTINE</p>
-        <h2 id="use-title">One pump. Then move on.</h2>
-        <ol class="numbered-directions">
-          <li><span>1</span><p><strong>Cleanse</strong>Start with a freshly cleansed face and neck.</p></li>
-          <li><span>2</span><p><strong>Apply</strong>Press one pump onto clean fingertips and spread gently.</p></li>
-          <li><span>3</span><p><strong>Finish</strong>Follow with moisturizer and daytime sunscreen as needed.</p></li>
-        </ol>
-        <p class="section-note">Final directions and warnings follow formula review.</p>
+    <section class="routine-sequence" id="use" aria-labelledby="use-title" data-routine-sequence>
+      <header class="routine-sequence__intro">
+        <div>
+          <p class="kicker">PLANNED ROUTINE / THREE MOVEMENTS</p>
+          <h2 id="use-title">One pump.<br><em>Then move on.</em></h2>
+        </div>
+        <p>The product should disappear into the rhythm of your morning. Move through the sequence to see where One Step belongs.</p>
+      </header>
+
+      <div class="routine-sequence__stage" style="--routine-progress: 33.333%">
+        <div class="routine-sequence__media" aria-live="polite">
+          <figure class="routine-sequence__frame is-active" data-routine-frame="0" aria-hidden="false">
+            <img src="/assets/one-step-routine-cleanse-02.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Person rinsing a freshly cleansed face in a quiet morning bathroom beside the One Step airless bottle">
+            <figcaption><span>01 / START CLEAN</span><strong>Water first.</strong></figcaption>
+          </figure>
+          <figure class="routine-sequence__frame" data-routine-frame="1" aria-hidden="true">
+            <img src="/assets/one-step-routine-application-04.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Woman pressing clear serum into her cheek beside the One Step airless bottle">
+            <figcaption><span>02 / ONE PUMP</span><strong>Light. Clear. Enough.</strong></figcaption>
+          </figure>
+          <figure class="routine-sequence__frame" data-routine-frame="2" aria-hidden="true">
+            <img src="/assets/one-step-routine-finish-02.webp" width="1003" height="1568" loading="lazy" decoding="async" alt="Person gently pressing moisturizer over jaw and neck beside the One Step airless bottle">
+            <figcaption><span>03 / SEAL + PROTECT</span><strong>Finish your way.</strong></figcaption>
+          </figure>
+
+          <div class="routine-sequence__meter" aria-hidden="true">
+            <span data-routine-count>01 / 03</span>
+            <i><b></b></i>
+          </div>
+        </div>
+
+        <div class="routine-sequence__panel">
+          <p class="routine-sequence__panel-label">THE DAILY ARC</p>
+          <div class="routine-sequence__controls" aria-label="Routine steps">
+            <button class="is-active" type="button" data-routine-control="0" aria-current="step">
+              <span>01</span>
+              <span><small>RESET</small><strong>Cleanse</strong><em>Start with a freshly cleansed face and neck.</em></span>
+            </button>
+            <button type="button" data-routine-control="1">
+              <span>02</span>
+              <span><small>THE ONE STEP</small><strong>Apply</strong><em>Press one pump onto clean fingertips, then spread gently over face and neck.</em></span>
+            </button>
+            <button type="button" data-routine-control="2">
+              <span>03</span>
+              <span><small>LOCK IT IN</small><strong>Finish</strong><em>Follow with moisturizer and daytime sunscreen as needed.</em></span>
+            </button>
+          </div>
+          <div class="routine-sequence__nav">
+            <button type="button" data-routine-previous aria-label="Previous routine step">&larr;</button>
+            <p><span data-routine-current>Cleanse</span><small>Use the steps or arrows</small></p>
+            <button type="button" data-routine-next aria-label="Next routine step">&rarr;</button>
+          </div>
+          <p class="routine-sequence__note">Final directions and warnings follow formula review.</p>
+        </div>
       </div>
     </section>
 
     <section class="formula-snapshot" id="formula" aria-labelledby="snapshot-title">
       <header><p class="kicker">CURRENT CANDIDATE</p><h2 id="snapshot-title">The formula direction.</h2><p>The complete supplier-confirmed INCI replaces this snapshot before checkout opens.</p></header>
+      <figure class="formula-snapshot__visual">
+        <img src="/assets/one-step-product-texture-08.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="One Step airless bottle and carton with a clear serum texture on ribbed glass and warm mineral stone">
+        <figcaption><span>TEXTURE STUDY</span><strong>Clear. Cushioning. Still provisional.</strong></figcaption>
+      </figure>
       <div class="snapshot-grid">
         <article><span>5</span><h3>Peptide candidate</h3><p>Five named cosmetic peptides are present in the current supplier direction.</p></article>
         <article><span>+</span><h3>Hydration support</h3><p>Sodium hyaluronate, glycerin, and amino-acid support are also proposed.</p></article>

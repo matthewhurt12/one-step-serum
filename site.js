@@ -399,6 +399,70 @@
     });
   }
 
+  const interestForm = document.querySelector('[data-interest-form]');
+  if (interestForm) {
+    const interestStatus = interestForm.querySelector('.interest-form__status');
+    interestForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!interestForm.checkValidity()) {
+        interestForm.reportValidity();
+        return;
+      }
+      interestForm.reset();
+      if (interestStatus) interestStatus.textContent = 'Preview complete. Nothing was submitted, stored, or sent.';
+    });
+  }
+
+  const routineSequence = document.querySelector('[data-routine-sequence]');
+  if (routineSequence) {
+    const routineStage = routineSequence.querySelector('.routine-sequence__stage');
+    const routineFrames = [...routineSequence.querySelectorAll('[data-routine-frame]')];
+    const routineControls = [...routineSequence.querySelectorAll('[data-routine-control]')];
+    const routineCount = routineSequence.querySelector('[data-routine-count]');
+    const routineCurrent = routineSequence.querySelector('[data-routine-current]');
+    const previousRoutine = routineSequence.querySelector('[data-routine-previous]');
+    const nextRoutine = routineSequence.querySelector('[data-routine-next]');
+    const routineNames = ['Cleanse', 'Apply', 'Finish'];
+    let activeRoutine = 0;
+
+    const activateRoutine = (requestedIndex, moveFocus = false) => {
+      const index = (requestedIndex + routineFrames.length) % routineFrames.length;
+      activeRoutine = index;
+      routineFrames.forEach((frame, frameIndex) => {
+        const active = frameIndex === index;
+        frame.classList.toggle('is-active', active);
+        frame.setAttribute('aria-hidden', String(!active));
+      });
+      routineControls.forEach((control, controlIndex) => {
+        const active = controlIndex === index;
+        control.classList.toggle('is-active', active);
+        if (active) control.setAttribute('aria-current', 'step');
+        else control.removeAttribute('aria-current');
+        if (moveFocus && active) control.focus();
+      });
+      if (routineCount) routineCount.textContent = `${String(index + 1).padStart(2, '0')} / ${String(routineFrames.length).padStart(2, '0')}`;
+      if (routineCurrent) routineCurrent.textContent = routineNames[index] || '';
+      if (routineStage) routineStage.style.setProperty('--routine-progress', `${((index + 1) / routineFrames.length) * 100}%`);
+    };
+
+    routineControls.forEach((control, index) => {
+      control.addEventListener('click', () => activateRoutine(index));
+      control.addEventListener('keydown', (event) => {
+        let nextIndex = null;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') nextIndex = activeRoutine + 1;
+        if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') nextIndex = activeRoutine - 1;
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = routineControls.length - 1;
+        if (nextIndex === null) return;
+        event.preventDefault();
+        activateRoutine(nextIndex, true);
+      });
+    });
+
+    previousRoutine?.addEventListener('click', () => activateRoutine(activeRoutine - 1));
+    nextRoutine?.addEventListener('click', () => activateRoutine(activeRoutine + 1));
+  }
+
   if (!reducedMotion && 'IntersectionObserver' in window) {
     const revealTargets = [...document.querySelectorAll('main > section:not([data-formula-film]), main > .policy-layout')].slice(1);
     document.documentElement.classList.add('motion-ready');
